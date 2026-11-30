@@ -3580,7 +3580,13 @@ mod tests {
         env.ledger().set_timestamp(1000);
 
         let admin = Address::generate(&env);
-        let (ta, tb, amm_pool) = deploy_pool(&env, &admin);
+        let ta = env
+            .register_stellar_asset_contract_v2(admin.clone())
+            .address();
+        let tb = env
+            .register_stellar_asset_contract_v2(admin.clone())
+            .address();
+        let amm_pool = deploy_pool(&env, &ta, &tb);
 
         let auction_addr = env.register_contract(None, BatchAuction);
         let client = BatchAuctionClient::new(&env, &auction_addr);
@@ -3617,7 +3623,13 @@ mod tests {
         env.ledger().set_timestamp(1000);
 
         let admin = Address::generate(&env);
-        let (ta, tb, amm_pool) = deploy_pool(&env, &admin);
+        let ta = env
+            .register_stellar_asset_contract_v2(admin.clone())
+            .address();
+        let tb = env
+            .register_stellar_asset_contract_v2(admin.clone())
+            .address();
+        let amm_pool = deploy_pool(&env, &ta, &tb);
 
         let auction_addr = env.register_contract(None, BatchAuction);
         let client = BatchAuctionClient::new(&env, &auction_addr);
